@@ -1,0 +1,2 @@
+1;Colegio Santa Cruz;Carlos Mendez;77012345;ESTANDAR;2027-06-30;1
+2;Instituto Tecnico;Laura Rojas;76098765;BASICA;2026-11-30;1

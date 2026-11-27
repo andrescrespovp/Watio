@@ -1,0 +1,13 @@
+﻿  main.cpp
+  gui_comun.cpp
+  pantallas_soporte.cpp
+  pantallas_admin.cpp
+  pantallas_finanzas.cpp
+  archivos.cpp
+  seguridad.cpp
+  soporte.cpp
+  administracion.cpp
+  calculos.cpp
+  finanzas.cpp
+  raygui_impl.c
+  watio.vcxproj -> C:\Users\Andres\Downloads\Watio-main\Watio-main\bin\Debug\watio.exe

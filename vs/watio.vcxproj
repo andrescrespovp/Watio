@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Watio: aplicacion con interfaz grafica (raylib + raygui). -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{6F1C2A10-3B4D-4E5F-9A01-1A2B3C4D5E01}</ProjectGuid>
+    <RootNamespace>watio</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)vs\obj\$(ProjectName)\$(Configuration)\</IntDir>
+    <!-- Al ejecutar desde Visual Studio, los .txt se leen/crean en la carpeta del proyecto -->
+    <LocalDebuggerWorkingDirectory>$(SolutionDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir);$(SolutionDir)raylib\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <SDLCheck>false</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <!-- raylib.lib va PRIMERO: raylib tiene una funcion CloseWindow con el
+           mismo nombre que una de user32.lib (Windows); asi se usa la de raylib. -->
+      <AdditionalDependencies>$(SolutionDir)vs\lib\$(Configuration)\raylib.lib;opengl32.lib;gdi32.lib;winmm.lib;kernel32.lib;user32.lib;shell32.lib</AdditionalDependencies>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <!-- Debug: se ve la consola (util para leer errores) -->
+      <SubSystem>Console</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <!-- /MT: el runtime de C++ va dentro del .exe (funciona en PCs sin Visual Studio) -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <!-- Release: solo la ventana, sin consola negra. Se sigue usando main() -->
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>mainCRTStartup</EntryPointSymbol>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\main.cpp" />
+    <ClCompile Include="..\gui_comun.cpp" />
+    <ClCompile Include="..\pantallas_soporte.cpp" />
+    <ClCompile Include="..\pantallas_admin.cpp" />
+    <ClCompile Include="..\pantallas_finanzas.cpp" />
+    <ClCompile Include="..\archivos.cpp" />
+    <ClCompile Include="..\seguridad.cpp" />
+    <ClCompile Include="..\soporte.cpp" />
+    <ClCompile Include="..\administracion.cpp" />
+    <ClCompile Include="..\calculos.cpp" />
+    <ClCompile Include="..\finanzas.cpp" />
+    <ClCompile Include="..\raygui_impl.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\tipos.h" />
+    <ClInclude Include="..\archivos.h" />
+    <ClInclude Include="..\seguridad.h" />
+    <ClInclude Include="..\soporte.h" />
+    <ClInclude Include="..\administracion.h" />
+    <ClInclude Include="..\calculos.h" />
+    <ClInclude Include="..\finanzas.h" />
+    <ClInclude Include="..\gui_comun.h" />
+    <ClInclude Include="..\raygui.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="raylib.vcxproj">
+      <Project>{6F1C2A10-3B4D-4E5F-9A01-1A2B3C4D5E03}</Project>
+      <!-- La referencia solo asegura que raylib se compile antes; se enlaza arriba -->
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

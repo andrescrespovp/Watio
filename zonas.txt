@@ -1,0 +1,2 @@
+1;1;Bloque A - Aulas
+2;1;Bloque B - Laboratorios

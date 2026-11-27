@@ -1,0 +1,8 @@
+﻿  rcore.c
+  rshapes.c
+  rtextures.c
+  rtext.c
+  rmodels.c
+  raudio.c
+  rglfw.c
+  raylib.vcxproj -> C:\Users\Andres\Downloads\Watio-main\Watio-main\vs\lib\Debug\raylib.lib

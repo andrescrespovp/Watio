@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "C:\\Users\\Victor\\Documents\\UNIVERSIDAD\\02 Semestres\\2do semestre\\Fundamentos de programacion\\codigo claude\\watio\\vs\\obj\\watio\\Debug\\main.obj",
+            "outputs": [
+                "C:\\Users\\Victor\\Documents\\UNIVERSIDAD\\02 Semestres\\2do semestre\\Fundamentos de programacion\\codigo claude\\watio\\vs\\obj\\watio\\Debug\\main.cpp.obj.dt.module.json",
+                "C:\\Users\\Victor\\Documents\\UNIVERSIDAD\\02 Semestres\\2do semestre\\Fundamentos de programacion\\codigo claude\\watio\\vs\\obj\\watio\\Debug\\main.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
