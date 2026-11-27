@@ -199,7 +199,7 @@ Ejecuta el proyecto `pruebas_consola` desde Visual Studio o compila todo con `co
 
 Proyecto desarrollado por:
 
-- Andrés Crespo
+- Andres Crespo
 - Victor
 - Randy
 - Camila
